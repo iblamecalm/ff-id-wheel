@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,shrink-to-fit=no,maximum-scale=5"
+    />
+    <title>FF LUCK — Spin & Win Free IDs</title>
+
+    <!-- Basic SEO + social preview -->
+    <meta
+      name="description"
+      content="Join, pay ₹100, spin the wheel and win Free Fire IDs. Clean, aesthetic, provably-feel UI demo."
+    />
+    <meta property="og:title" content="FF LUCK — Spin & Win" />
+    <meta
+      property="og:description"
+      content="Spin the wheel, try your luck and win Free Fire IDs. Fast, mobile-first design."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0f1720" />
+
+    <style>
+      :root {
+        --bg-1: #0f1720; /* deep bluish black */
+        --bg-2: #0b0f14; /* darker */
+        --card: #0e1922;
+        --accent: #f6c85f; /* warm gold */
+        --accent-2: #7bd3ff; /* subtle cyan */
+        --muted: #b8c1c8;
+      }
+
+      /* Basic reset */
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system,
+          "Helvetica Neue", Arial;
+      }
+      body {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        background: radial-gradient(
+            1000px 600px at 10% 10%,
+            rgba(123, 211, 255, 0.03),
+            transparent 8%
+          ),
+          radial-gradient(
+            800px 400px at 90% 90%,
+            rgba(246, 200, 95, 0.02),
+            transparent 12%
+          ),
+          linear-gradient(160deg, var(--bg-1), var(--bg-2));
+        color: var(--muted);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        padding: 28px;
+      }
+
+      /* Page shell */
+      .page {
+        width: 100%;
+        max-width: 1200px;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 28px;
+        align-items: start;
+      }
+
+      /* Responsive layout -> single column on small screens */
+      @media (max-width: 880px) {
+        .page {
+          grid-template-columns: 1fr;
+          padding-bottom: 40px;
+        }
+        .right-panel {
+          order: 2;
+        }
+        header {
+          order: 1;
+          margin-bottom: 10px;
+        }
+      }
+
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 6px;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .top-two-words {
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--accent);
+        letter-spacing: 1px;
+      }
+      .site-name {
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--muted);
+        opacity: 0.95;
+      }
+
+      /* Left: large wheel area */
+      .left {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          transparent
+        );
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 6px 30px rgba(2, 6, 12, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.02);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 480px;
+      }
+
+      .wheel-wrap {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 24px;
+      }
+
+      /* wheel container */
+      .wheel-canvas {
+        width: min(88vw, 540px);
+        height: min(88vw, 540px);
+        border-radius: 50%;
+        display: block;
+        background: radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.02),
+            transparent 40%
+          ),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+        box-shadow: 0 12px 40px rgba(2, 6, 12, 0.6),
+          inset 0 -4px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Pointer */
+      .pointer {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 22px solid transparent;
+        border-right: 22px solid transparent;
+        border-bottom: 42px solid var(--accent);
+        filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6))
+          drop-shadow(0 0 6px rgba(246, 200, 95, 0.12));
+        z-index: 10;
+      }
+
+      /* center mask & label */
+      .center-label {
+        position: absolute;
+        z-index: 6;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(0, 0, 0, 0.35)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(4px);
+      }
+      .center-label .small {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+      .center-label .big {
+        color: #fff;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: 1.5px;
+        margin-top: 6px;
+        color: var(--accent-2);
+      }
+
+      /* Right-side panel for controls/info */
+      .right-panel {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          rgba(0, 0, 0, 0.03)
+        );
+        border-radius: 16px;
+        padding: 20px;
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+        justify-content: flex-start;
+        box-shadow: 0 6px 30px rgba(2, 6, 12, 0.5);
+      }
+
+      .panel-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          transparent
+        );
+        border-radius: 12px;
+        padding: 14px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid rgba(255, 255, 255, 0.02);
+      }
+
+      .big-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), #f3b233);
+        color: #001;
+        font-weight: 800;
+        letter-spacing: 1px;
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 8px 30px rgba(246, 200, 95, 0.12);
+      }
+
+      .muted-sm {
+        font-size: 13px;
+        color: var(--muted);
+        opacity: 0.9;
+      }
+      .muted-xs {
+        font-size: 12px;
+        color: var(--muted);
+        opacity: 0.8;
+      }
+
+      .entries {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .ticket-list {
+        max-height: 120px;
+        overflow: auto;
+        padding-right: 8px;
+      }
+      .ticket {
+        font-size: 13px;
+        color: var(--muted);
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.01);
+        margin-bottom: 6px;
+      }
+
+      /* result area */
+      .result-area {
+        margin-top: 8px;
+        text-align: center;
+        padding: 12px;
+        border-radius: 10px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          transparent
+        );
+        border: 1px solid rgba(255, 255, 255, 0.02);
+      }
+      .result-number {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--accent-2);
+      }
+      .result-text {
+        font-size: 14px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      footer {
+        grid-column: 1/-1;
+        margin-top: 18px;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* small helper for mobile spacing */
+      .spacer {
+        height: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="brand">
+          <div class="top-two-words">FREE IDs</div>
+          <!-- bold two words as requested -->
+          <div class="site-name">FF LUCK — Spin & Win</div>
+        </div>
+
+        <div style="display: flex; gap: 14px; align-items: center">
+          <div class="muted-sm">
+            Entry: <strong style="color: var(--accent)">₹100</strong>
+          </div>
+          <button id="quickSpin" class="big-button">Quick Spin</button>
+        </div>
+      </header>
+
+      <!-- LEFT: Wheel -->
+      <section class="left">
+        <div class="wheel-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <!-- canvas for wheel -->
+          <canvas
+            id="wheel"
+            class="wheel-canvas"
+            width="900"
+            height="900"
+          ></canvas>
+
+          <div class="center-label" aria-hidden="true">
+            <div class="small">TRY YOUR</div>
+            <div class="big">LUCK</div>
+          </div>
+        </div>
+
+        <div
+          style="
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 8px;
+          "
+        >
+          <button id="spinBtn" class="big-button" style="padding: 12px 30px">
+            SPIN
+          </button>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div style="width: 100%; max-width: 900px; padding: 6px 10px">
+          <div class="muted-sm">How it works:</div>
+          <div class="muted-xs" style="margin-top: 6px">
+            Each spin picks a number from <strong>1 to 30</strong>. Ticket
+            owners get assigned numbers on payment. This demo shows the visual
+            wheel and local random pick. For real use integrate server-side
+            provable seed before draw.
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Controls & Info -->
+      <aside class="right-panel">
+        <div class="panel-card">
+          <div>
+            <div style="font-weight: 800; font-size: 16px; color: #fff">
+              Join Pool
+            </div>
+            <div class="muted-sm">Tickets sold</div>
+          </div>
+          <div style="text-align: right">
+            <div
+              style="font-weight: 800; font-size: 20px; color: var(--accent)"
+            >
+              0
+            </div>
+            <div class="muted-xs">/ 200</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div>
+            <div style="font-weight: 700">Recent entries</div>
+            <div class="muted-xs">Live feed</div>
+          </div>
+        </div>
+
+        <div class="panel-card entries">
+          <div class="ticket-list" id="ticketList">
+            <!-- tickets appends here -->
+            <div class="ticket">No entries yet. Be first!</div>
+          </div>
+
+          <div
+            style="
+              display: flex;
+              gap: 8px;
+              align-items: center;
+              justify-content: center;
+              margin-top: 6px;
+            "
+          >
+            <button
+              id="addTicket"
+              style="
+                padding: 8px 12px;
+                border-radius: 10px;
+                border: none;
+                cursor: pointer;
+                background: transparent;
+                color: var(--accent);
+                font-weight: 700;
+              "
+            >
+              Simulate Buy
+            </button>
+            <div class="muted-xs">or connect payment gateway</div>
+          </div>
+        </div>
+
+        <div
+          class="panel-card"
+          style="flex-direction: column; align-items: flex-start"
+        >
+          <div style="font-weight: 700">Result</div>
+          <div class="result-area" id="resultArea">
+            <div class="result-number" id="resNum">—</div>
+            <div class="result-text" id="resText">No spin yet</div>
+          </div>
+        </div>
+
+        <div style="margin-top: auto">
+          <div class="muted-xs">
+            Made for demo. For production add payments, KYC & server
+            provable-seed logic.
+          </div>
+        </div>
+      </aside>
+
+      <footer>
+        <div>© FF LUCK</div>
+        <div>
+          Contact:
+          <strong style="color: var(--accent)">wa.me/yournumber</strong>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      /*******************************
+       * Wheel drawing & spin logic
+       * - 30 slices
+       * - numbers 1..30
+       * - easing spin animation
+       *******************************/
+
+      const canvas = document.getElementById("wheel");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      let cw = canvas.width,
+        ch = canvas.height;
+      const center = { x: cw / 2, y: ch / 2, r: Math.min(cw, ch) / 2 - 6 };
+
+      const slices = 30;
+      const sliceAngle = (2 * Math.PI) / slices;
+
+      // subtle palette for slices (alternating two muted colors)
+      const colors = [];
+      for (let i = 0; i < slices; i++) {
+        if (i % 2 === 0) colors.push("#22303a"); // dark slate
+        else colors.push("#2b3b48"); // slightly lighter
+      }
+
+      // number style
+      function drawWheel() {
+        ctx.clearRect(0, 0, cw, ch);
+        // outer ring
+        ctx.save();
+        ctx.translate(center.x, center.y);
+
+        for (let i = 0; i < slices; i++) {
+          const start = i * sliceAngle;
+          const end = start + sliceAngle;
+
+          // slice
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, center.r, start, end);
+          ctx.closePath();
+          ctx.fillStyle = colors[i];
+          ctx.fill();
+
+          // slice stroke (subtle)
+          ctx.strokeStyle = "rgba(255,255,255,0.03)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // number label
+          ctx.save();
+          const mid = start + sliceAngle / 2;
+          const labelR = center.r * 0.75;
+          ctx.rotate(mid);
+          ctx.fillStyle = "rgba(255,255,255,0.85)";
+          ctx.font =
+            Math.max(12, Math.round(center.r * 0.07)) + 'px "Segoe UI", Arial';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          // draw number slightly curved outwards
+          ctx.fillText(String(i + 1), labelR, 0);
+          ctx.restore();
+        }
+
+        // inner ring shadow
+        ctx.beginPath();
+        ctx.arc(0, 0, center.r * 0.96, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(0,0,0,0.6)";
+        ctx.lineWidth = 10;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // draw initial
+      drawWheel();
+
+      // Responsiveness: resize canvas when viewport changes
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * devicePixelRatio;
+        canvas.height = rect.height * devicePixelRatio;
+        ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        cw = canvas.width;
+        ch = canvas.height;
+        center.x = canvas.width / (2 * devicePixelRatio);
+        center.y = canvas.height / (2 * devicePixelRatio);
+        center.r =
+          Math.min(canvas.width, canvas.height) / (2 * devicePixelRatio) - 12;
+        drawWheel();
+      }
+      // initial resize
+      setTimeout(resizeCanvas, 30);
+      window.addEventListener("resize", () => {
+        clearTimeout(window._rs);
+        window._rs = setTimeout(resizeCanvas, 120);
+      });
+
+      /********* Spin mechanics *********/
+      let isSpinning = false;
+      let currentRotation = 0; // radians
+      const spinBtn = document.getElementById("spinBtn");
+      const quickSpin = document.getElementById("quickSpin");
+      const addTicket = document.getElementById("addTicket");
+      const ticketList = document.getElementById("ticketList");
+      const resNum = document.getElementById("resNum");
+      const resText = document.getElementById("resText");
+
+      // simulate ticket DB
+      const tickets = [];
+      let ticketCounter = 0;
+
+      function addSimTicket() {
+        ticketCounter++;
+        const id = "User" + String(Math.floor(Math.random() * 9000) + 1000);
+        const t = { id, ticketNo: ticketCounter };
+        tickets.push(t);
+        refreshTickets();
+      }
+      function refreshTickets() {
+        ticketList.innerHTML = "";
+        if (tickets.length === 0) {
+          ticketList.innerHTML =
+            '<div class="ticket">No entries yet. Be first!</div>';
+        } else {
+          tickets
+            .slice(-20)
+            .reverse()
+            .forEach((t) => {
+              const div = document.createElement("div");
+              div.className = "ticket";
+              div.textContent = `${t.id} • #${t.ticketNo}`;
+              ticketList.appendChild(div);
+            });
+        }
+        // update sold count
+        document
+          .querySelectorAll(".panel-card")[0]
+          .querySelector("div > div:last-child + div"); // not used
+        // Update count display (simple selector)
+        const soldEls = document.querySelectorAll(".panel-card > div > div");
+        // safer direct:
+        const countBox = document.querySelector(
+          ".panel-card div:nth-child(2) strong"
+        );
+        // fallback: update the text in card by selecting the number element
+        const numberHolder = document
+          .querySelectorAll(".panel-card")[0]
+          .querySelector("div:nth-child(2) > div:first-child");
+        if (numberHolder) numberHolder.textContent = tickets.length;
+        // simpler: update the visible area manually:
+        const numberBox = document.querySelector(
+          ".panel-card:nth-of-type(1) > div:nth-child(2) > div:first-child"
+        );
+        if (numberBox) numberBox.textContent = tickets.length;
+      }
+
+      addTicket.onclick = addSimTicket;
+
+      // audio fx (using WebAudio API)
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const audio = AudioCtx ? new AudioCtx() : null;
+
+      // tick sound during spin
+      function playTick(freq = 600, time = 0.04) {
+        if (!audio) return;
+        const o = audio.createOscillator();
+        const g = audio.createGain();
+        o.type = "square"; // sharper tick
+        o.frequency.value = freq;
+        g.gain.value = 0.12; // louder tick
+        o.connect(g);
+        g.connect(audio.destination);
+        o.start();
+        o.stop(audio.currentTime + time);
+      }
+
+      // simple win sound
+      function playWin() {
+        if (!audio) return;
+        const now = audio.currentTime;
+        const o1 = audio.createOscillator(),
+          o2 = audio.createOscillator();
+        const g = audio.createGain();
+        o1.type = "sine";
+        o2.type = "sine";
+        o1.frequency.value = 440; // A4
+        o2.frequency.value = 660; // E5
+        o1.connect(g);
+        o2.connect(g);
+        g.connect(audio.destination);
+        g.gain.value = 0.001;
+        o1.start(now);
+        o2.start(now);
+        g.gain.linearRampToValueAtTime(0.3, now + 0.1); // louder
+        g.gain.linearRampToValueAtTime(0.001, now + 1.2);
+        o1.stop(now + 1.3);
+        o2.stop(now + 1.3);
+      }
+
+      // optional: fancier "win melody"
+      function playWinMelody() {
+        if (!audio) return;
+        const notes = [523, 659, 784, 1046]; // C5, E5, G5, C6
+        notes.forEach((freq, i) => {
+          const o = audio.createOscillator();
+          const g = audio.createGain();
+          o.type = "triangle";
+          o.frequency.value = freq;
+          o.connect(g);
+          g.connect(audio.destination);
+          const start = audio.currentTime + i * 0.2;
+          g.gain.setValueAtTime(0.001, start);
+          g.gain.linearRampToValueAtTime(0.25, start + 0.05);
+          g.gain.linearRampToValueAtTime(0.001, start + 0.18);
+          o.start(start);
+          o.stop(start + 0.2);
+        });
+      }
+
+      // spin function: accepts target slice (1..30) OR picks random
+      function spinTo(targetNumber = null) {
+        if (isSpinning) return;
+        isSpinning = true;
+        resText.textContent = "Spinning...";
+        resNum.textContent = "—";
+
+        // if no target passed, choose random
+        if (!targetNumber) {
+          targetNumber = Math.floor(Math.random() * slices) + 1;
+        }
+
+        // calculate target rotation angle (in radians)
+        // wheel drawing uses numbers increasing clockwise from 1 at angle 0
+        // we want the pointer at top (angle -90deg). We'll compute rotation so target slice aligns with pointer.
+        const targetIndex = targetNumber - 1;
+        const halfSlice = sliceAngle / 2;
+        // center of slice angle (radians)
+        const targetAngleFromZero = targetIndex * sliceAngle + halfSlice;
+
+        // currentRotation is radians (0..2PI range). We'll spin several full rounds + land so pointer at top.
+        const rounds = Math.floor(Math.random() * 3) + 4; // 4-6 full turns
+        // pointer is at -90deg (i.e. -PI/2). So align slice center correctly
+        const needed = 2 * Math.PI - targetAngleFromZero - Math.PI / 2;
+        // final rotation = rounds*2PI + needed
+        const finalRotation = rounds * 2 * Math.PI + needed;
+
+        // animation params
+        const duration = 5400; // ms
+        const start = performance.now();
+        const startRotation = currentRotation % (2 * Math.PI);
+
+        // play a quick series of ticks during spin (simulate clicks)
+        const totalTicks = Math.floor(duration / 80);
+        let lastTick = -1;
+
+        function animate(now) {
+          const t = Math.min(1, (now - start) / duration);
+          // easing: easeOutCubic
+          const eased = 1 - Math.pow(1 - t, 3);
+          const rot = startRotation + (finalRotation - startRotation) * eased;
+          currentRotation = rot;
+          // draw rotated wheel
+          ctx.save();
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.translate(center.x, center.y);
+          ctx.rotate(rot);
+          // draw wheel (reuse drawWheel logic but draw relative to transformed origin)
+          for (let i = 0; i < slices; i++) {
+            const startA = i * sliceAngle;
+            const endA = startA + sliceAngle;
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.arc(0, 0, center.r, startA, endA);
+            ctx.closePath();
+            ctx.fillStyle = colors[i];
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,0.03)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // number label
+            ctx.save();
+            const mid = startA + sliceAngle / 2;
+            const labelR = center.r * 0.75;
+            ctx.rotate(mid);
+            ctx.fillStyle = "rgba(255,255,255,0.85)";
+            ctx.font =
+              Math.max(12, Math.round(center.r * 0.07)) +
+              'px "Segoe UI", Arial';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(String(i + 1), labelR, 0);
+            ctx.restore();
+          }
+          ctx.restore();
+
+          // ticks
+          const tickIndex = Math.floor(t * totalTicks);
+          if (tickIndex !== lastTick) {
+            lastTick = tickIndex;
+            playTick(500 + Math.random() * 200, 0.02);
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            // done
+            isSpinning = false;
+            resNum.textContent = String(targetNumber);
+            resText.textContent = "Winner number";
+            playWin();
+            // small confetti effect (simple DOM particle)
+            showConfetti();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      spinBtn.addEventListener("click", () => spinTo());
+      quickSpin.addEventListener("click", () => spinTo());
+
+      // simulate confetti (tiny circles)
+      function showConfetti() {
+        const confNode = document.createElement("div");
+        confNode.style.position = "fixed";
+        confNode.style.left = "50%";
+        confNode.style.top = "40%";
+        confNode.style.width = "0";
+        confNode.style.height = "0";
+        confNode.style.zIndex = 9999;
+        document.body.appendChild(confNode);
+        const colorsC = ["#f6c85f", "#7bd3ff", "#9be7c4", "#ffd3e0"];
+        for (let i = 0; i < 28; i++) {
+          const p = document.createElement("div");
+          const size = Math.random() * 8 + 6;
+          p.style.width = p.style.height = size + "px";
+          p.style.background =
+            colorsC[Math.floor(Math.random() * colorsC.length)];
+          p.style.position = "absolute";
+          p.style.left = "0px";
+          p.style.top = "0px";
+          p.style.borderRadius = "50%";
+          p.style.opacity = "0.95";
+          confNode.appendChild(p);
+          // animate
+          const dx = (Math.random() - 0.5) * 600;
+          const dy = (Math.random() - 1) * 400 - 40;
+          const rot = (Math.random() - 0.5) * 720;
+          p.animate(
+            [
+              { transform: "translate(0px,0px) rotate(0deg)", opacity: 1 },
+              {
+                transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`,
+                opacity: 0.1,
+              },
+            ],
+            {
+              duration: 1400 + Math.random() * 600,
+              easing: "cubic-bezier(.2,.8,.2,1)",
+            }
+          );
+        }
+        setTimeout(() => confNode.remove(), 2200);
+      }
+
+      // initial demo tickets
+      for (let i = 0; i < 6; i++) addSimTicket();
+    </script>
+  </body>
+</html>
